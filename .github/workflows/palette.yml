@@ -1,0 +1,35 @@
+name: Palette del sito
+on:
+  push:
+    paths:
+      - .github/workflows/palette.yml
+permissions:
+  contents: write
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Applica e pubblica
+        run: |
+          set -euo pipefail
+          python3 strumenti/beamboard.py
+          python3 -m http.server 8124 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 1
+          printf '%s' '<style>html,body{margin:0;overflow:hidden}img{display:block;width:192px;height:192px}</style><img src="img/icona.svg">' > icona-192.html
+          printf '%s' '<style>html,body{margin:0;overflow:hidden}img{display:block;width:512px;height:512px}</style><img src="img/icona.svg">' > icona-512.html
+          CHROME=""
+          for c in google-chrome google-chrome-stable chromium chromium-browser; do
+            if command -v "$c" >/dev/null; then CHROME="$c"; break; fi
+          done
+          if [ -z "$CHROME" ]; then echo "Chrome non trovato"; exit 1; fi
+          "$CHROME" --headless=new --no-sandbox --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --virtual-time-budget=3000 --window-size=192,192 --screenshot=img/icona-192.png http://127.0.0.1:8124/icona-192.html
+          "$CHROME" --headless=new --no-sandbox --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --virtual-time-budget=3000 --window-size=512,512 --screenshot=img/icona-512.png http://127.0.0.1:8124/icona-512.html
+          rm -f icona-192.html icona-512.html strumenti/beamboard.py .github/workflows/palette.yml
+          git config user.name "Aldo Dadone"
+          git config user.email "aldodadone@ik.me"
+          git add -A
+          git commit -m "Palette B, Space Grotesk e Inter, icone del sito"
+          git push origin HEAD:main
