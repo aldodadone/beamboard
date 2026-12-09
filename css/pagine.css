@@ -1,8 +1,12 @@
-@font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(fonts/nunito-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Nunito;font-style:italic;font-weight:400;font-display:swap;src:url(fonts/nunito-latin-400-italic.woff2) format("woff2")}
-@font-face{font-family:Nunito;font-weight:600 700;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format("woff2")}
-:root{--crema:#FBF6EC;--prugna:#2B2240;--terracotta:#E4572E;--terracotta-scuro:#B83F1C;--acqua:#17A398;--acqua-scuro:#0E7C73;--senape:#F3B33D;--senape-chiaro:#FDE9C2;--acqua-chiaro:#D3F0EC;--terracotta-chiaro:#FAD9CC;--line:#E7DBC5;--titoli:Fredoka,"Trebuchet MS",sans-serif;--testo:Nunito,"Segoe UI",Arial,sans-serif;color-scheme:light}
+@font-face{font-family:"Space Grotesk";font-weight:600;font-display:swap;src:url(fonts/space-grotesk-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Space Grotesk";font-weight:600;font-display:swap;src:url(fonts/space-grotesk-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(fonts/inter-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(fonts/inter-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-weight:700;font-display:swap;src:url(fonts/inter-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--crema:#F7F6F3;--prugna:#16233B;--terracotta:#1D3557;--terracotta-scuro:#7C5E22;--acqua:#1F6A63;--acqua-scuro:#1D4E4A;--senape:#A9853F;--senape-chiaro:#F3EDE2;--acqua-chiaro:#E7EEEB;--terracotta-chiaro:#E8EDF3;--line:#DEDCD5;--titoli:"Space Grotesk","Segoe UI",Arial,sans-serif;--testo:Inter,"Segoe UI",Arial,sans-serif;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--crema);color:var(--prugna);font-family:var(--testo);font-size:18px;line-height:1.6}
 b,strong{font-weight:600}
@@ -11,16 +15,16 @@ b,strong{font-weight:600}
 .testata .in{position:relative;z-index:1}
 .cerchi{position:absolute;right:6vw;top:50%;transform:translateY(-50%);z-index:0}
 @media (max-width:1180px){.cerchi{display:none}}
-.marchio{display:flex;align-items:center;gap:12px;font-family:var(--titoli);font-weight:500;font-size:24px;margin-bottom:22px}
+.marchio{display:flex;align-items:center;gap:12px;font-family:var(--titoli);font-weight:600;font-size:24px;margin-bottom:22px}
 .marchio img{width:42px;height:42px}
 .occhiello{margin:0 0 8px;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--senape)}
-h1{font-family:var(--titoli);font-weight:500;font-size:48px;line-height:1.1;margin:0 0 14px}
+h1{font-family:var(--titoli);font-weight:600;font-size:48px;line-height:1.1;margin:0 0 14px}
 .testata p.attacco{margin:0;color:var(--crema);opacity:.9;max-width:58ch;font-size:19px}
 main{padding-top:40px;padding-bottom:64px}
 section{background:var(--senape-chiaro);border-radius:24px;padding:26px 30px;margin-bottom:24px}
 section:nth-of-type(3n+2){background:var(--acqua-chiaro)}
 section:nth-of-type(3n){background:var(--terracotta-chiaro)}
-h2{font-family:var(--titoli);font-weight:500;font-size:28px;line-height:1.2;margin:0 0 10px}
+h2{font-family:var(--titoli);font-weight:600;font-size:28px;line-height:1.2;margin:0 0 10px}
 h3{font-size:18px;font-weight:600;margin:20px 0 4px}
 p{margin:8px 0}
 ol,ul{padding-left:1.3em;margin:8px 0}
@@ -30,7 +34,7 @@ code{font-size:.92em;background:var(--crema);border-radius:6px;padding:1px 6px}
 kbd{font-family:var(--testo);font-weight:600;background:var(--crema);border-radius:8px;padding:1px 9px;font-size:.92em}
 .nota{background:var(--crema);border-radius:16px;padding:12px 18px;margin:14px 0}
 .indice{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
-.indice a{background:#3D3356;color:var(--crema);text-decoration:none;border-radius:999px;padding:6px 15px;font-size:15px;font-weight:600}
+.indice a{background:#1A2737;color:var(--crema);text-decoration:none;border-radius:999px;padding:6px 15px;font-size:15px;font-weight:600}
 .indice a:hover{background:var(--senape);color:var(--prugna)}
 table{border-collapse:collapse;width:100%;font-size:16px}
 td,th{text-align:left;padding:10px 10px;border-bottom:1.5px solid rgba(43,34,64,.12);vertical-align:top}

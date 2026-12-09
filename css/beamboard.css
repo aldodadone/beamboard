@@ -1,17 +1,25 @@
+@font-face{font-family:"Space Grotesk";font-weight:600;font-display:swap;src:url(fonts/space-grotesk-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Space Grotesk";font-weight:600;font-display:swap;src:url(fonts/space-grotesk-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(fonts/inter-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(fonts/inter-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-weight:700;font-display:swap;src:url(fonts/inter-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{
-  --paper:#EEF1F2; --surface:#FFFFFF; --surface-2:#F5F7F8; --ink:#1F2A33; --muted:#5E6A73; --line:#DCE3E6;
-  --board:#22332F; --board-2:#2C423C; --chalk:#E9EFE9; --chalk-dim:#9DB0A8; --chalk-yellow:#F2D06B;
-  --accent:#2F6F5E; --accent-soft:#E2EFEA; --accent-ink:#FFFFFF; --danger:#B0443B; --danger-soft:#FBECEA; --ok:#2E7D5B;
+  --paper:#F1F0EC; --surface:#FFFFFF; --surface-2:#F5F7F8; --ink:#16233B; --muted:#4C586B; --line:#DEDCD5;
+  --board:#16233B; --board-2:#2A2318; --chalk:#F7F6F3; --chalk-dim:#4C586B; --chalk-yellow:#A9853F;
+  --accent:#1F6A63; --accent-soft:#E7EEEB; --accent-ink:#FFFFFF; --danger:#7C5E22; --danger-soft:#F3EDE2; --ok:#1F6A63;
   --r-l:22px; --r-m:14px; --r-s:10px;
   --shadow:0 1px 2px rgba(31,42,51,.06),0 8px 24px rgba(31,42,51,.07);
-  --font:ui-rounded,"SF Pro Rounded","Nunito","Varela Round",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font:Inter,"Segoe UI",Arial,sans-serif; --titoli:"Space Grotesk","Segoe UI",Arial,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --paper:#111715; --surface:#1A2320; --surface-2:#202B28; --ink:#E4EBE7; --muted:#9DABA5; --line:#2C3834;
-    --board:#15211E; --board-2:#1F302B; --accent:#57A68C; --accent-soft:#1F3530; --accent-ink:#0D1412;
-    --danger:#E8897F; --danger-soft:#2C1B19; --ok:#6CC59B;
+    --paper:#121A26; --surface:#16202E; --surface-2:#1A2737; --ink:#F1F0EC; --muted:#9FAABB; --line:#2C3A4C;
+    --board:#0C1420; --board-2:#1A2737; --accent:#7FB3AC; --accent-soft:#1B2A2A; --accent-ink:#0C1420;
+    --danger:#E0B96B; --danger-soft:#2A2318; --ok:#7FB3AC;
     --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
     color-scheme:dark;
   }
@@ -209,42 +217,33 @@ a.btn{text-decoration:none;color:inherit}
 .filestate{max-width:230px}
 .banner{display:flex;align-items:center;gap:12px;margin:0 18px 12px;padding:9px 10px 9px 18px;font-size:14px}
 .banner span{flex:1}
-.banner.nuova{background:#FFF4D6;color:#5A4300}
+.banner.nuova{background:#F3EDE2;color:#5A4300}
 .hint a{color:var(--accent)}
 /* ===== Stile «Cerchi caldi» di Aldo Dadone ===== */
-@font-face{font-family:Fredoka;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:Fredoka;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:Nunito;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/nunito-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:Nunito;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/nunito-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:Nunito;font-style:italic;font-weight:400;font-display:swap;src:url(fonts/nunito-latin-ext-400-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:Nunito;font-style:italic;font-weight:400;font-display:swap;src:url(fonts/nunito-latin-400-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:Nunito;font-style:normal;font-weight:600 700;font-display:swap;src:url(fonts/nunito-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:Nunito;font-style:normal;font-weight:600 700;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:Nunito;font-style:italic;font-weight:600 700;font-display:swap;src:url(fonts/nunito-latin-600-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 :root{
-  --crema:#FBF6EC; --prugna:#2B2240; --terracotta:#E4572E; --terracotta-scuro:#B83F1C; --acqua:#17A398; --acqua-scuro:#0E7C73;
-  --senape:#F3B33D; --senape-chiaro:#FDE9C2; --acqua-chiaro:#D3F0EC; --terracotta-chiaro:#FAD9CC;
-  --paper:var(--crema); --surface:#FFFAF1; --surface-2:#F5EDDD; --ink:var(--prugna); --muted:#675C7C; --line:#E7DBC5;
-  --board:#EFE6D6; --board-2:#E2D5BF; --chalk:var(--prugna); --chalk-dim:#6E6382; --chalk-yellow:var(--acqua-scuro);
+  --crema:#F7F6F3; --prugna:#16233B; --terracotta:#1D3557; --terracotta-scuro:#7C5E22; --acqua:#1F6A63; --acqua-scuro:#1D4E4A;
+  --senape:#A9853F; --senape-chiaro:#F3EDE2; --acqua-chiaro:#E7EEEB; --terracotta-chiaro:#E8EDF3;
+  --paper:var(--crema); --surface:#FFFFFF; --surface-2:#F1F0EC; --ink:var(--prugna); --muted:#4C586B; --line:#DEDCD5;
+  --board:#EFEDE7; --board-2:#E4E1D8; --chalk:var(--prugna); --chalk-dim:#7E8A9A; --chalk-yellow:var(--acqua-scuro);
   --accent:var(--acqua-scuro); --accent-soft:var(--acqua-chiaro); --accent-ink:var(--crema);
   --danger:var(--terracotta-scuro); --danger-soft:var(--terracotta-chiaro); --ok:var(--acqua-scuro);
   --tinta-1:var(--senape-chiaro); --tinta-2:var(--acqua-chiaro); --tinta-3:var(--terracotta-chiaro); --sul-colore:var(--prugna);
   --r-l:24px; --r-m:16px; --r-s:8px; --shadow:none;
-  --font:Nunito,"Segoe UI",Arial,sans-serif; --titoli:Fredoka,"Trebuchet MS",sans-serif;
+  --font:Inter,"Segoe UI",Arial,sans-serif; --titoli:"Space Grotesk","Segoe UI",Arial,sans-serif;
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --paper:#2B2240; --surface:#342A4B; --surface-2:#3D3356; --ink:var(--crema); --muted:#CDC3DB; --line:#4A4064;
-    --board:#1F1830; --board-2:#3D3356; --chalk:var(--crema); --chalk-dim:#CDC3DB; --chalk-yellow:var(--senape); --accent:var(--senape); --accent-soft:#4A3F60; --accent-ink:var(--prugna);
-    --danger:#F4A68E; --danger-soft:#4A2E3A; --ok:#7FD8CF;
-    --tinta-1:#3D3356; --tinta-2:#3A3A58; --tinta-3:#45304C; --sul-colore:var(--crema);
+    --paper:#16233B; --surface:#1A2737; --surface-2:#1A2737; --ink:var(--crema); --muted:#9FAABB; --line:#2C3A4C;
+    --board:#0C1420; --board-2:#1A2737; --chalk:var(--crema); --chalk-dim:#9FAABB; --chalk-yellow:var(--senape); --accent:var(--senape); --accent-soft:#4A3F60; --accent-ink:var(--prugna);
+    --danger:#E0B96B; --danger-soft:#4A2E3A; --ok:#7FB3AC;
+    --tinta-1:#1A2737; --tinta-2:#3A3A58; --tinta-3:#45304C; --sul-colore:var(--crema);
   }
 }
 body{font-family:var(--font);font-size:15.5px;line-height:1.6}
 b,strong,h2,h3,.btn.primary{font-weight:600}
 :focus-visible{outline:3px solid var(--acqua);outline-offset:2px}
-.brand b{font-family:var(--titoli);font-weight:500;font-size:23px;letter-spacing:.005em}
+.brand b{font-family:var(--titoli);font-weight:600;font-size:23px;letter-spacing:.005em}
 .brand svg{flex:none}
 .btn{box-shadow:none;border:1.5px solid var(--line);background:var(--surface);border-radius:var(--r-s)}
 .btn:hover{filter:none;background:var(--surface-2)}
@@ -265,7 +264,7 @@ b,strong,h2,h3,.btn.primary{font-weight:600}
 #big{box-shadow:none}
 .badge{background:var(--board-2)}
 .stage-foot .btn{background:var(--board-2);border-color:transparent;color:var(--chalk)}
-.splash .big{font-family:var(--titoli);font-weight:500;font-size:26px}
+.splash .big{font-family:var(--titoli);font-weight:600;font-size:26px}
 .splash p{color:var(--chalk-dim)}
 .cerchi-palco{position:absolute;right:28px;bottom:24px;pointer-events:none}
 .insp-head h2{font-size:18px}
@@ -291,8 +290,8 @@ b,strong,h2,h3,.btn.primary{font-weight:600}
 .problem pre{background:var(--crema)}
 .modal{background:rgba(43,34,64,.5)}
 .sheet{background:var(--paper);border-radius:28px;box-shadow:none}
-.sheet header h2{font-family:var(--titoli);font-weight:500;font-size:24px}
-.wiz h2#wizQ{font-family:var(--titoli);font-weight:500;font-size:30px;line-height:1.2}
+.sheet header h2{font-family:var(--titoli);font-weight:600;font-size:24px}
+.wiz h2#wizQ{font-family:var(--titoli);font-weight:600;font-size:30px;line-height:1.2}
 .kicker{font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12.5px;color:var(--terracotta-scuro)}
 @media (prefers-color-scheme:dark){.kicker{color:var(--senape)}}
 .dots i{background:var(--line)}
@@ -313,7 +312,7 @@ b,strong,h2,h3,.btn.primary{font-weight:600}
 .sw{border-color:var(--paper)}
 .sw.on{box-shadow:0 0 0 3px var(--prugna)}
 @media (prefers-color-scheme:dark){.sw.on{box-shadow:0 0 0 3px var(--crema)}}
-.sec{font-family:var(--titoli);font-weight:500;font-size:20px}
+.sec{font-family:var(--titoli);font-weight:600;font-size:20px}
 .toast{background:var(--prugna);color:var(--crema);box-shadow:none}
 .toast button{color:var(--senape)}
 @media (prefers-color-scheme:dark){.toast{background:var(--crema);color:var(--prugna)}.toast button{color:var(--terracotta-scuro)}}

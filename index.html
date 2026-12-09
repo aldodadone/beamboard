@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BeamBoard · presentazioni LaTeX guidate</title>
 <meta name="description" content="Crea presentazioni Beamer con una procedura guidata, senza conoscere LaTeX. Gratuita, funziona nel browser e anche senza internet.">
-<meta name="theme-color" content="#2B2240">
+<meta name="theme-color" content="#16233B">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="img/icona.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icona-192.png">
@@ -15,7 +15,7 @@
 <body>
 <div class="top">
   <div class="brand">
-    <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="19" cy="19" r="15" fill="#F3B33D"/><circle cx="19" cy="19" r="10" fill="#E4572E"/><circle cx="19" cy="19" r="5" fill="#17A398"/><circle cx="35.5" cy="35.5" r="3.5" fill="var(--ink)"/></svg>
+    <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="19" cy="19" r="15" fill="#A9853F"/><circle cx="19" cy="19" r="10" fill="#1D3557"/><circle cx="19" cy="19" r="5" fill="#1F6A63"/><circle cx="35.5" cy="35.5" r="3.5" fill="var(--ink)"/></svg>
     <b>BeamBoard</b><span class="doc" id="docName"></span>
   </div>
   <span class="status" id="status" data-state="busy"><span class="dot"></span><span id="statusText">Preparo il motore…</span></span>
@@ -38,7 +38,7 @@
   <section class="pane stage" aria-label="Anteprima">
     <div class="stage-main" id="stageMain">
       <canvas id="big" hidden></canvas>
-      <div class="splash" id="splash"><svg class="cerchi-palco" width="190" height="190" viewBox="0 0 180 180" aria-hidden="true"><circle cx="100" cy="88" r="72" fill="#F3B33D"/><circle cx="100" cy="88" r="48" fill="#E4572E"/><circle cx="100" cy="88" r="24" fill="#17A398"/><circle cx="22" cy="160" r="12" fill="#FBF6EC"/></svg><div class="big" id="splashTitle">Sto preparando il motore</div><p id="splashText">La prima apertura richiede qualche secondo. Tutto funziona anche senza internet.</p><div class="bar"><i id="barI"></i></div></div>
+      <div class="splash" id="splash"><svg class="cerchi-palco" width="190" height="190" viewBox="0 0 180 180" aria-hidden="true"><circle cx="100" cy="88" r="72" fill="#A9853F"/><circle cx="100" cy="88" r="48" fill="#1D3557"/><circle cx="100" cy="88" r="24" fill="#1F6A63"/><circle cx="22" cy="160" r="12" fill="#F7F6F3"/></svg><div class="big" id="splashTitle">Sto preparando il motore</div><p id="splashText">La prima apertura richiede qualche secondo. Tutto funziona anche senza internet.</p><div class="bar"><i id="barI"></i></div></div>
       <span class="badge" id="badge"><span class="dot"></span>Aggiorno l’anteprima</span>
       <div class="problem" id="problem"><div id="problemText"></div><p style="margin:6px 0 0"><button class="btn small ghost" id="logBtn">Dettagli tecnici</button></p><pre id="logBox"></pre></div>
     </div>
