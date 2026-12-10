@@ -9,8 +9,9 @@
     '<li><a href="/chi-sono.html">Chi sono</a></li>' +
     '<li><p class="menu-titolo">Cosa faccio</p><ul class="menu-due">' +
       '<li><a href="/formazione.html">Formazione</a></li>' +
-      '<li><a href="/grafica.html">Grafica</a></li>' +
+      '<li><a href="/consulenza.html">Consulenza</a></li>' +
       '<li><a href="/progetti.html">Progetti</a></li>' +
+      '<li><a href="/grafica.html">Grafica</a></li>' +
       '<li><p class="menu-titolo menu-titolo-2">I miei lavori</p><ul class="menu-tre">' +
         '<li><a href="/officine/index.html">Officine Asva</a></li>' +
         '<li><a href="/studenti/index.html">Esercitatore</a></li>' +
