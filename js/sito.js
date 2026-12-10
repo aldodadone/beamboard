@@ -1,0 +1,93 @@
+/* testata, menù e piè di pagina del sito, dentro l'app */
+(function () {
+  'use strict';
+
+  var MENU = '<details class="sito-menu">' +
+    '<summary>Menù</summary>' +
+    '<nav class="menu-pannello" aria-label="Menù del sito"><ul>' +
+    '<li><a href="/">Home</a></li>' +
+    '<li><a href="/chi-sono.html">Chi sono</a></li>' +
+    '<li><p class="menu-titolo">Cosa faccio</p><ul class="menu-due">' +
+      '<li><a href="/formazione.html">Formazione</a></li>' +
+      '<li><a href="/grafica.html">Grafica</a></li>' +
+      '<li><a href="/progetti.html">Progetti</a></li>' +
+      '<li><p class="menu-titolo menu-titolo-2">I miei lavori</p><ul class="menu-tre">' +
+        '<li><a href="/officine/index.html">Officine Asva</a></li>' +
+        '<li><a href="/studenti/index.html">Esercitatore</a></li>' +
+        '<li><a href="/asvanorsk/">Asvanorsk</a></li>' +
+        '<li><a href="/italiano/">Piano piano</a></li>' +
+        '<li><a href="/beamboard/">Beamboard</a></li>' +
+      '</ul></li>' +
+    '</ul></li>' +
+    '<li><a href="/contatti.html">Contatti</a></li>' +
+    '</ul></nav></details>';
+
+  var PIEDE = '<div class="dentro">' +
+    '<span>© 2026 Aldo Dadone</span>' +
+    '<span>Sito fatto a mano, senza cookie e senza tracciamenti.</span>' +
+    '<span><a href="/chi-sono.html">Chi sono</a></span>' +
+    '</div>';
+
+  function segnaPagina() {
+    var voci = document.querySelectorAll('.sito-menu .menu-pannello a');
+    var qui = location.pathname;
+    var migliore = null;
+    var lunghezza = 0;
+    for (var i = 0; i < voci.length; i++) {
+      var a = voci[i];
+      var dove = new URL(a.href, location.href).pathname;
+      var uguale = dove === '/' ? qui === '/' : qui.indexOf(dove) === 0;
+      if (uguale && dove.length > lunghezza) { migliore = a; lunghezza = dove.length; }
+    }
+    if (migliore) migliore.setAttribute('aria-current', 'page');
+  }
+
+  function montaMenu() {
+    if (document.querySelector('details.sito-menu')) return;
+    var dove = document.querySelector('.top .in') || document.querySelector('.top');
+    if (!dove) return;
+    var c = document.createElement('div');
+    c.innerHTML = MENU;
+    dove.appendChild(c.firstElementChild);
+    segnaPagina();
+  }
+
+  function montaPiede() {
+    if (document.querySelector('footer.sito-piede')) return;
+    var f = document.createElement('footer');
+    f.className = 'sito-piede';
+    f.innerHTML = PIEDE;
+    document.body.appendChild(f);
+  }
+
+  function collega() {
+    var d = document.querySelector('details.sito-menu');
+    if (!d || d.dataset.pronto) return;
+    d.dataset.pronto = '1';
+    var s = d.querySelector('summary');
+    function segna() { s.setAttribute('aria-expanded', d.open ? 'true' : 'false'); }
+    segna();
+    d.addEventListener('toggle', segna);
+    document.addEventListener('pointerdown', function (e) {
+      if (d.open && !d.contains(e.target)) d.open = false;
+    }, true);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && d.open) { d.open = false; s.focus({ preventScroll: true }); }
+    });
+  }
+
+  function avvia() {
+    montaMenu();
+    montaPiede();
+    collega();
+  }
+
+  var giri = 0;
+  var orologio = window.setInterval(function () {
+    avvia();
+    if (++giri > 120) window.clearInterval(orologio);
+  }, 1000);
+
+  if (document.body) avvia();
+  else document.addEventListener('DOMContentLoaded', avvia);
+})();
