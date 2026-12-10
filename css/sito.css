@@ -6,8 +6,7 @@
   --sito-linea:var(--line);--sito-tenue:var(--muted);--sito-senape:#A9853F;
   --sito-bordo:2.5px;--sito-raggio:10px;
 }
-.top{background:var(--sito-fondo);padding:10px 18px;gap:8px}
-.top .sito-menu summary{padding:7px 16px}
+.top{background:var(--sito-fondo);padding:15px calc(max(28px,(100vw - 1180px) / 2 + 28px) + 104px) 10px 28px;gap:8px;min-height:76px}
 .btn{border:var(--sito-bordo) solid var(--sito-linea);border-radius:var(--sito-raggio);box-shadow:none;background:var(--sito-superficie)}
 .btn.primary{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
 .btn.ghost{border-color:transparent;background:transparent}
@@ -15,11 +14,24 @@
 .filestate{border:var(--sito-bordo) solid var(--sito-linea);border-radius:var(--sito-raggio);background:var(--sito-superficie);max-width:230px}
 .pane{border-radius:28px}
 
-/* menù a fumetto, uguale a quello del sito */
-.sito-menu{position:relative;margin-left:8px}
+/* lo stesso carattere del sito, per il solo pulsante e il suo menù */
+@font-face{font-family:"Inter";font-weight:800;font-display:swap;src:url(/fonts/inter-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:700;font-display:swap;src:url(/fonts/inter-latin-700-normal.woff2) format("woff2")}
+
+/* menù a fumetto, uguale a quello del sito, sempre nello stesso angolo */
+.sito-angolo{
+  position:fixed;z-index:61;top:calc(env(safe-area-inset-top,0px) + 15px);
+  right:max(28px,calc((100vw - 1180px) / 2 + 28px));
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+}
+@media (max-width:600px){
+  .sito-angolo{top:calc(env(safe-area-inset-top,0px) + 9px);right:20px}
+  .top{padding:9px 116px 10px 20px;min-height:64px}
+}
+.sito-menu{position:relative}
 .sito-menu summary{
   list-style:none;cursor:pointer;font-weight:800;font-size:16px;white-space:nowrap;
-  padding:8px 18px;border:var(--sito-bordo) solid var(--sito-testo);border-radius:var(--sito-raggio);
+  padding:8px 18px;line-height:25px;border:var(--sito-bordo) solid var(--sito-testo);border-radius:var(--sito-raggio);
   background:var(--sito-superficie);color:var(--sito-testo);box-shadow:3px 3px 0 var(--sito-senape);
   transition:transform .12s ease,box-shadow .12s ease;
 }
@@ -65,7 +77,7 @@
 .sito-piede a:hover{text-decoration:underline;text-underline-offset:3px}
 
 @media (max-width:600px){
-  .top{padding:10px 12px;gap:8px}
+  .top{gap:8px}
   .sito-piede{padding:8px 0;font-size:12.5px}
   .sito-piede .dentro{padding-inline:12px}
 }

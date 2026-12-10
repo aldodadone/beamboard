@@ -42,13 +42,14 @@
     if (migliore) migliore.setAttribute('aria-current', 'page');
   }
 
+  /* il Menù sta in un angolo fisso, nello stesso punto del resto del sito,
+     anche nelle schermate dell'app che non hanno la barra in alto */
   function montaMenu() {
     if (document.querySelector('details.sito-menu')) return;
-    var dove = document.querySelector('.top .in') || document.querySelector('.top');
-    if (!dove) return;
-    var c = document.createElement('div');
-    c.innerHTML = MENU;
-    dove.appendChild(c.firstElementChild);
+    var angolo = document.createElement('div');
+    angolo.className = 'sito-angolo';
+    angolo.innerHTML = MENU;
+    document.body.appendChild(angolo);
     segnaPagina();
   }
 
