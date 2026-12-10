@@ -82,3 +82,10 @@
   .sito-piede .dentro{padding-inline:12px}
 }
 @media (prefers-reduced-motion:reduce){.sito-menu summary{transition:none}}
+
+/* stesso stile leggero del sito: pillola, nessuna ombra netta */
+.sito-menu summary{border:2px solid var(--sito-testo);border-radius:999px;box-shadow:none;padding:8px 20px;transition:background-color .2s ease,color .2s ease}
+.sito-menu[open] summary{transform:none;box-shadow:none;background:var(--sito-testo);color:var(--sito-superficie)}
+.sito-menu .menu-pannello{border:1.5px solid var(--sito-linea);border-radius:22px;box-shadow:0 18px 40px -18px rgba(18,26,38,.35)}
+.sito-menu .menu-pannello::before{display:none}
+.sito-menu .menu-pannello a{border-radius:999px}
