@@ -26,7 +26,7 @@
   var PIEDE = '<div class="dentro">' +
     '<span>© 2026 Aldo Dadone</span>' +
     '<span>Sito fatto a mano, senza cookie e senza tracciamenti.</span>' +
-    '<span><a href="/chi-sono.html">Chi sono</a></span>' +
+    '<span><a href="/cv/Aldo_Dadone_CV_Formatore.pdf">Curriculum (PDF)</a></span>' +
     '</div>';
 
   function segnaPagina() {
