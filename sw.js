@@ -1,5 +1,5 @@
 /* BeamBoard: funzionamento offline e aggiornamenti */
-const VERSIONE = '1.0.2';
+const VERSIONE = '1.0.3';
 const APP = 'beamboard-app-' + VERSIONE;
 const MOTORE = 'beamboard-motore';
 const PACCHETTO = 'engine/tex-b7b27182c0.bin.gz';
@@ -83,5 +83,14 @@ self.addEventListener('fetch', e => {
     }));
     return;
   }
-  e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).catch(() => req.mode === 'navigate' ? caches.match('./') : Response.error())));
+  const p = new URL(req.url).pathname;
+  if (req.mode === 'navigate' || /\/(css|js)\/sito\.(css|js)$/.test(p)) {
+    /* pagine e menù del sito: prima la rete, la copia salvata solo offline */
+    e.respondWith(fetch(req).then(res => {
+      if (res.ok) { const c = res.clone(); caches.open(APP).then(k => k.put(req, c)); }
+      return res;
+    }).catch(() => caches.match(req, { ignoreSearch: true }).then(hit => hit || caches.match('./'))));
+    return;
+  }
+  e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).catch(() => Response.error())));
 });
