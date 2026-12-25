@@ -1,5 +1,5 @@
 /* BeamBoard: funzionamento offline e aggiornamenti */
-const VERSIONE = '1.0.3';
+const VERSIONE = '1.0.4';
 const APP = 'beamboard-app-' + VERSIONE;
 const MOTORE = 'beamboard-motore';
 const PACCHETTO = 'engine/tex-b7b27182c0.bin.gz';
@@ -8,12 +8,7 @@ const FILE = [
   "aiuto.html",
   "crediti.html",
   "css/beamboard.css",
-  "css/fonts/inter-latin-400-normal.woff2",
-  "css/fonts/inter-latin-600-normal.woff2",
-  "css/fonts/inter-latin-700-normal.woff2",
-  "css/fonts/inter-latin-ext-400-normal.woff2",
-  "css/fonts/inter-latin-ext-600-normal.woff2",
-  "css/fonts/inter-latin-ext-700-normal.woff2",
+  "css/fonts/inter-variabile.woff2",
   "css/fonts/space-grotesk-latin-600-normal.woff2",
   "css/fonts/space-grotesk-latin-ext-600-normal.woff2",
   "css/pagine.css",

@@ -4,7 +4,7 @@
 
 BeamBoard crea presentazioni Beamer con una procedura guidata in italiano: si sceglie che cosa mostrare (alcuni punti, un confronto, una foto, una formula…), si risponde a qualche domanda e la slide si compone da sola, con un’anteprima vera del PDF finale.
 
-Tutto avviene nel browser: il motore LaTeX gira sul computer di chi la usa, i testi e le immagini non vengono inviati da nessuna parte, e dopo la prima apertura funziona anche senza internet. Funziona al meglio con Chrome, Edge, Vivaldi o Brave.
+Tutto avviene nel browser: il motore LaTeX gira sul computer di chi la usa, i testi e le immagini non vengono inviati da nessuna parte, e dopo il primo avvio dell’anteprima funziona anche senza internet. Funziona al meglio con Chrome, Edge, Vivaldi o Brave.
 
 ## Cosa sa fare
 

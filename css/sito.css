@@ -15,8 +15,6 @@
 .pane{border-radius:28px}
 
 /* lo stesso carattere del sito, per il solo pulsante e il suo menù */
-@font-face{font-family:"Inter";font-weight:800;font-display:swap;src:url(/fonts/inter-latin-800-normal.woff2) format("woff2")}
-@font-face{font-family:"Inter";font-weight:700;font-display:swap;src:url(/fonts/inter-latin-700-normal.woff2) format("woff2")}
 
 /* menù a fumetto, uguale a quello del sito, sempre nello stesso angolo */
 .sito-angolo{
@@ -89,3 +87,5 @@
 .sito-menu .menu-pannello{border:1.5px solid var(--sito-linea);border-radius:22px;box-shadow:0 18px 40px -18px rgba(18,26,38,.35)}
 .sito-menu .menu-pannello::before{display:none}
 .sito-menu .menu-pannello a{border-radius:999px}
+/* quando la pagina scorre, il Menù resta in cima e non copre i campi */
+@media (max-width:900px){.sito-angolo{position:absolute}}

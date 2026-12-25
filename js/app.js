@@ -687,6 +687,7 @@ function previewStep(make){
       var box=h('div',{class:'wizprev'}), c=h('canvas'), msg=h('p',{class:'hint',text:'Preparo l’anteprima…'});
       box.appendChild(c); b.appendChild(box); b.appendChild(msg);
       var tok=++WZ.tok, r=make(d);
+      if(spento){msg.textContent='L’anteprima non è ancora avviata. Conferma pure: puoi avviarla quando vuoi dalla schermata principale.';box.hidden=true;return}
       previewCompile(r.project).then(function(res){
         if(!WZ||WZ.tok!==tok) return;
         var pg=res.map[r.index]?res.map[r.index].last:1;
@@ -868,13 +869,29 @@ function fetchPack(){
     })})();
   });
 }
-var packBuf=null;
+var packBuf=null, spento=false;
 function cachePack(){
   if(!('caches' in window)||!packBuf||location.protocol==='file:') return;
   caches.open('beamboard-motore').then(function(c){return c.match(PACK_URL).then(function(hit){if(!hit)return c.put(PACK_URL,new Response(packBuf.slice(0),{headers:{'Content-Type':'application/gzip'}}))})}).catch(function(){});
 }
+/* il motore pesa 24 MB: se non è già nel browser parte solo quando lo si chiede */
+function prepara(){
+  if(packBuf||!('caches' in window)||location.protocol==='file:') return boot();
+  caches.open('beamboard-motore').then(function(c){return c.match(PACK_URL)}).then(function(hit){if(hit) boot(); else aspetta()},aspetta);
+}
+function aspetta(){
+  spento=true; setStatus('off','Anteprima da avviare');
+  $('splashTitle').textContent='Avvia l’anteprima';
+  $('splashText').textContent='Per comporre le slide e il PDF serve un motore di 24 MB. Si scarica una volta sola, poi funziona anche senza internet. Intanto puoi già scrivere.';
+  $('barra').hidden=true; $('avviaBtn').hidden=false;
+}
+$('avviaBtn').onclick=function(){
+  $('avviaBtn').hidden=true; $('barra').hidden=false;
+  $('splashTitle').textContent='Sto preparando il motore';
+  boot();
+};
 function boot(){
-  ready=false; written={}; waiters=[]; previewOnce=false;
+  spento=false; ready=false; written={}; waiters=[]; previewOnce=false;
   setStatus('busy','Preparo il motore…'); bar(.05);
   (packBuf?Promise.resolve(packBuf):fetchPack().then(function(b){packBuf=b;return b})).then(function(buf){
     $('splashText').textContent='Avvio il motore…';
@@ -1014,7 +1031,7 @@ document.addEventListener('keydown',function(e){
 
 
 /* ---------------- Sito: versione, aggiornamenti, installazione ---------------- */
-var VERSIONE='1.0.1';
+var VERSIONE='1.0.4';
 function repoURL(){var m=/^([^.]+)\.github\.io$/.exec(location.hostname);if(!m)return null;var seg=location.pathname.split('/').filter(Boolean)[0];return 'https://github.com/'+m[1]+'/'+(seg&&seg.indexOf('.')<0?seg:m[1]+'.github.io')}
 function banner(text,actLabel,act,cls){
   var b=h('div',{class:'banner'+(cls?' '+cls:''),role:'status'},h('span',{text:text}),
@@ -1041,7 +1058,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
 }
 
 /* ---------------- Avvio ---------------- */
-function start(){if(!P)P=defaultProject();renderList();renderInsp();$('pos').textContent='Slide 1 di '+P.slides.length;showFileState();boot()}
+function start(){if(!P)P=defaultProject();renderList();renderInsp();$('pos').textContent='Slide 1 di '+P.slides.length;showFileState();prepara()}
 Promise.all([idbGet('project'),idbKeys(),idbGet('fileHandle')]).then(function(r){
   var proj=r[0], keys=r[1]||[], handle=r[2];
   var imgKeys=keys.filter(function(k){return String(k).indexOf('img:')===0});
