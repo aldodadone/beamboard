@@ -40,6 +40,9 @@
 <main class="app">
   <nav class="pane" aria-label="Slide">
     <div class="slides" id="slides"></div>
+    <div class="comandi" id="comandi" role="group" hidden></div>
+    <p class="gesti" id="gesti">Tieni premuta una slide per spostarla. Tocca quella scelta per gli altri comandi.</p>
+    <div class="zone-slide" id="zone" aria-hidden="true" hidden><span data-z="dup">Duplica</span><span data-z="del">Elimina</span></div>
     <button class="btn primary addslide" id="addSlide">Aggiungi slide</button>
   </nav>
   <section class="pane stage" aria-label="Anteprima">
@@ -70,7 +73,7 @@
 <div class="modal" id="setModal" role="dialog" aria-modal="true" aria-labelledby="smTitle">
   <div class="sheet"><header><h2 id="smTitle">Aspetto e dati della presentazione</h2><button class="btn primary" data-close>Fatto</button></header><div class="body" id="setBody"></div></div>
 </div>
-<div class="toast" id="toast"><span id="toastText"></span><button id="toastAct"></button></div>
+<div class="toast" id="toast"><span id="toastText" role="status"></span><button id="toastAct"></button></div>
 
 <script src="vendor/pdf.min.js"></script>
 <script src="vendor/mathlive.min.js"></script>

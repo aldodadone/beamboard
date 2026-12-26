@@ -1,5 +1,5 @@
 /* BeamBoard: funzionamento offline e aggiornamenti */
-const VERSIONE = '1.0.4';
+const VERSIONE = '1.0.5';
 const APP = 'beamboard-app-' + VERSIONE;
 const MOTORE = 'beamboard-motore';
 const PACCHETTO = 'engine/tex-b7b27182c0.bin.gz';
