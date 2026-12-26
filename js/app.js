@@ -1191,7 +1191,7 @@ document.addEventListener('keydown',function(e){
 
 
 /* ---------------- Sito: versione, aggiornamenti, installazione ---------------- */
-var VERSIONE='1.0.6';
+var VERSIONE='1.0.7';
 function repoURL(){var m=/^([^.]+)\.github\.io$/.exec(location.hostname);if(!m)return null;var seg=location.pathname.split('/').filter(Boolean)[0];return 'https://github.com/'+m[1]+'/'+(seg&&seg.indexOf('.')<0?seg:m[1]+'.github.io')}
 function banner(text,actLabel,act,cls){
   var b=h('div',{class:'banner'+(cls?' '+cls:''),role:'status'},h('span',{text:text}),
