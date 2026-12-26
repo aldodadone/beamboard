@@ -19,6 +19,7 @@
         '<li><a href="/asvanorsk/">Asvanorsk</a></li>' +
         '<li><a href="/italiano/">Piano piano</a></li>' +
         '<li><a href="/beamboard/">Beamboard</a></li>' +
+        '<li><a href="/scrittura/">Semargine</a></li>' +
       '</ul></li>' +
     '</ul></li>' +
     '<li><a href="/contatti.html">Contatti</a></li>' +
