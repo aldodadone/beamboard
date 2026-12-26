@@ -345,3 +345,27 @@ math-field.mf:focus-within{border-color:var(--acqua-scuro);box-shadow:none}
   .splash .cerchi-palco{display:none}
   .insp{overflow:visible}
 }
+
+/* comandi della presentazione: in fila sul computer, in un solo pannello sul telefono */
+.azioni-box,.azioni{display:contents}
+#azioniBtn,.solo-stretto{display:none}
+@media (max-width:900px){
+  body .top{padding-right:20px;row-gap:10px}
+  .brand{flex:0 0 calc(100% - 112px);margin:0}
+  .brand .doc{display:none}
+  .status{flex:1 0 100%;margin-top:-6px}
+  .filestate{max-width:none;flex:1 0 100%;justify-content:center}
+  .filestate[data-state=none]{display:none}
+  .azioni-box{display:block;position:relative;flex:1}
+  #azioniBtn{display:flex;width:100%;justify-content:center;min-height:46px}
+  #azioniBtn::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+  #azioniBtn[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+  #pdfBtn{flex:1;justify-content:center;min-height:46px}
+  .top:has(.status[data-state=off]) #pdfBtn{display:none}
+  .azioni{display:none;position:absolute;z-index:30;top:calc(100% + 8px);left:0;width:min(300px,calc(100vw - 40px));padding:8px;background:var(--surface);border:1.5px solid var(--line);border-radius:22px;box-shadow:0 18px 40px -18px rgba(18,26,38,.35)}
+  #azioniBtn[aria-expanded=true]+.azioni{display:block}
+  .azioni .btn{display:flex;width:100%;height:auto;min-height:46px;justify-content:flex-start;padding:8px 14px;border-color:transparent;background:none;border-radius:14px;text-decoration:none;font-size:inherit;font-weight:inherit}
+  .azioni .btn:hover{background:var(--surface-2)}
+  .solo-largo{display:none}.solo-stretto{display:inline}
+  .pane .btn.primary.addslide{background:var(--surface);color:var(--ink);border-color:var(--line)}
+}

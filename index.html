@@ -21,13 +21,18 @@
     <h1>BeamBoard</h1><span class="doc" id="docName"></span>
   </div>
   <span class="status" id="status" data-state="busy"><span class="dot"></span><span id="statusText">Preparo il motore…</span></span>
-  <button class="btn" id="installBtn" hidden>Installa</button>
-  <a class="btn round" href="aiuto.html" target="_blank" title="Guida" aria-label="Guida">?</a>
-  <button class="btn" id="setBtn">Aspetto e dati</button>
-  <button class="btn" id="newBtn">Nuova</button>
-  <button class="btn" id="openBtn">Apri</button>
   <button class="filestate" id="fileState" data-state="none" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span id="fileText">Solo in questo browser</span></button>
-  <button class="btn" id="saveBtn">Salva su file</button>
+  <div class="azioni-box">
+  <button class="btn" id="azioniBtn" type="button" aria-expanded="false" aria-controls="azioni">Presentazione</button>
+  <div class="azioni" id="azioni">
+    <button class="btn" id="setBtn">Aspetto e dati</button>
+    <button class="btn" id="newBtn">Nuova</button>
+    <button class="btn" id="openBtn">Apri</button>
+    <button class="btn" id="saveBtn">Salva su file</button>
+    <a class="btn round" href="aiuto.html" target="_blank" title="Guida" aria-label="Guida"><span class="solo-largo">?</span><span class="solo-stretto">Guida</span></a>
+    <button class="btn" id="installBtn" hidden>Installa</button>
+  </div>
+  </div>
   <button class="btn primary" id="pdfBtn" disabled>Scarica PDF</button>
   <input type="file" id="openInput" accept=".beamboard,.lavagna,.json,application/json" hidden>
   <input type="file" id="imgInput" accept="image/*,application/pdf,.pdf" multiple hidden>

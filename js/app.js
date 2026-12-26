@@ -788,6 +788,12 @@ function download(blob,name){
 }
 function fileBase(){return ((P.meta.title||'presentazione').replace(/[\/\\:*?"<>|]/g,'').trim()||'presentazione').slice(0,60)}
 $('saveBtn').onclick=saveAs;
+/* sul telefono i comandi stanno in un pannello */
+function azioni(aperto){$('azioniBtn').setAttribute('aria-expanded',aperto?'true':'false')}
+$('azioniBtn').onclick=function(){azioni(this.getAttribute('aria-expanded')!=='true')};
+$('azioni').addEventListener('click',function(e){if(e.target.closest('.btn'))azioni(false)});
+document.addEventListener('pointerdown',function(e){if(!e.target.closest('.azioni-box'))azioni(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('azioniBtn').getAttribute('aria-expanded')==='true'){azioni(false);$('azioniBtn').focus()}});
 function afterLoad(){renderList();renderInsp();lastGood=null;compiledOnce=false;persist();resetImagesLocal();schedule();showCurrent()}
 function openFromText(text){loadData(JSON.parse(text));afterLoad()}
 $('openBtn').onclick=function(){
