@@ -358,8 +358,8 @@ math-field.mf:focus-within{border-color:var(--acqua-scuro);box-shadow:none}
   body .top{padding-right:20px;row-gap:10px}
   .brand{flex:0 0 calc(100% - 112px);margin:0}
   .brand .doc{display:none}
-  .status{flex:1 1 auto;margin-top:-6px}
-  body .filestate{flex:0 1 auto;max-width:60%;margin:-6px 0 0 auto;padding:0;border:0;background:none;box-shadow:none}
+  .status{flex:1 1 auto;margin-top:2px}
+  body .filestate{flex:0 1 auto;max-width:60%;margin:2px 0 0 auto;padding:0;border:0;background:none;box-shadow:none}
   body .filestate:is([data-state=paused],[data-state=error]){flex:1 0 100%;max-width:none;min-height:44px;margin:0;justify-content:center;border:2px solid var(--line);background:var(--surface)}
   .azioni-box{display:block;position:relative;flex:1}
   #azioniBtn{display:flex;width:100%;justify-content:center;min-height:46px}
