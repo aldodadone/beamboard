@@ -89,29 +89,42 @@ function idb(){
   if(!idbP) idbP=new Promise(function(res,rej){var r=indexedDB.open('beamboard',1);r.onupgradeneeded=function(){r.result.createObjectStore('kv')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}});
   return idbP;
 }
-function idbDo(mode,fn){return idb().then(function(db){return new Promise(function(res,rej){var t=db.transaction('kv',mode),st=t.objectStore('kv'),out=fn(st);t.oncomplete=function(){res(out&&out.result!==undefined?out.result:out)};t.onerror=function(){rej(t.error)}})})}
+function idbDo(mode,fn){return idb().then(function(db){return new Promise(function(res,rej){var t=db.transaction('kv',mode),st=t.objectStore('kv'),out=fn(st);t.oncomplete=function(){res(out&&out.result!==undefined?out.result:out)};t.onerror=t.onabort=function(){rej(t.error)}})})}
 function idbGet(k){return idbDo('readonly',function(st){return st.get(k)})}
 function idbSet(k,v){return idbDo('readwrite',function(st){st.put(v,k)})}
 function idbDel(k){return idbDo('readwrite',function(st){st.delete(k)})}
 function idbKeys(){return idbDo('readonly',function(st){return st.getAllKeys()})}
 function saveImageLocal(name){var im=IMG[name];if(im)idbSet('img:'+name,{mime:im.mime,bytes:im.bytes}).catch(function(){})}
 function resetImagesLocal(){return idbKeys().then(function(ks){return Promise.all(ks.filter(function(k){return String(k).indexOf('img:')===0}).map(idbDel))}).then(function(){Object.keys(IMG).forEach(saveImageLocal)}).catch(function(){})}
+/* ogni modifica si conserva nel browser; se la pagina si chiude prima, si salva subito */
 var saveT=0, localWarned=false;
+function persistNow(){
+  clearTimeout(saveT); saveT=0;
+  return idbSet('project',{meta:P.meta,style:P.style,slides:P.slides}).then(function(){try{localStorage.removeItem('beamboard:alvolo')}catch(e){}if(!saveT&&!FS.handle)showFileState()},function(){
+    if(!FS.handle)fileState('error','Non salvato: scarica una copia');
+    if(!localWarned){localWarned=true;toast('Non riesco a conservare le modifiche nel browser: scarica una copia della presentazione.')}
+  });
+}
 function persist(){
-  clearTimeout(saveT);
-  saveT=setTimeout(function(){
-    idbSet('project',{meta:P.meta,style:P.style,slides:P.slides}).catch(function(){if(!localWarned){localWarned=true;toast('Non riesco a conservare le modifiche nel browser: usa «Salva su file».')}});
-  },400);
+  clearTimeout(saveT); saveT=setTimeout(persistNow,400);
+  if(!FS.handle&&stretto.matches) fileState('none','Salvataggio…');
   fileDirty();
 }
+/* chiusura: non c'è tempo per l'archivio, il testo passa da una copia rapida che si riprende all'avvio */
+function alVolo(){if(!saveT)return;try{localStorage.setItem('beamboard:alvolo',JSON.stringify({meta:P.meta,style:P.style,slides:P.slides}))}catch(e){}persistNow()}
+document.addEventListener('visibilitychange',function(){if(document.hidden)alVolo()});
+window.addEventListener('pagehide',alVolo);
 
 /* ---- Salvataggio automatico su un file del computer ---- */
 var FS={handle:null,state:'none',dirty:false,timer:0,writing:false};
-var canFS=typeof window.showSaveFilePicker==='function';
+/* su Android la scrittura continua su un file può restare in sospeso: lì si salva nel browser e si scarica una copia */
+var canFS=typeof window.showSaveFilePicker==='function'&&!/Android/i.test(navigator.userAgent);
+var ATTESA=15000;
+function entro(p){return new Promise(function(ok,no){var t=setTimeout(function(){no(new Error('tempo scaduto'))},ATTESA);p.then(function(v){clearTimeout(t);ok(v)},function(e){clearTimeout(t);no(e)})})}
 function fileState(st,text,title){FS.state=st;var b=$('fileState');b.setAttribute('data-state',st);$('fileText').textContent=text;b.title=title||text}
 function fname(){return FS.handle?FS.handle.name:''}
 function showFileState(){
-  if(!FS.handle){fileState('none','Solo in questo browser','Le modifiche restano in questo browser. Con «Salva su file» avrai anche un file sul computer che si aggiorna da solo.');$('saveBtn').textContent=canFS?'Salva su file':'Salva';return}
+  if(!FS.handle){fileState('none',stretto.matches?'Salvato nel browser':'Solo in questo browser','Le modifiche restano in questo browser. '+(canFS?'Con «Salva su file» avrai anche un file sul computer che si aggiorna da solo.':'Con «Scarica una copia» ne tieni anche un file.'));$('saveBtn').textContent=canFS?'Salva su file':'Scarica una copia';return}
   $('saveBtn').textContent='Salva con nome…';
 }
 function fileDirty(){
@@ -122,7 +135,7 @@ function writeFile(){
   if(!FS.handle) return Promise.resolve();
   if(FS.writing){clearTimeout(FS.timer);FS.timer=setTimeout(writeFile,500);return Promise.resolve()}
   FS.writing=true; FS.dirty=false; var h=FS.handle, data=serialize(true);
-  return h.createWritable().then(function(w){return w.write(data).then(function(){return w.close()})}).then(function(){
+  return entro(h.createWritable().then(function(w){return w.write(data).then(function(){return w.close()})})).then(function(){
     FS.writing=false; if(FS.handle!==h) return;
     if(FS.dirty){fileDirty();return}
     var t=new Date(); fileState('saved','Salvato in «'+h.name+'»','Ogni modifica viene salvata da sola in «'+h.name+'». Ultimo salvataggio alle '+t.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})+'.');
@@ -149,7 +162,7 @@ function resume(){
     if(p==='granted'){fileState('saving','Salvataggio…');writeFile()}else fileState('paused','Salvataggio in pausa: premi qui');
   },function(){fileState('paused','Salvataggio in pausa: premi qui')});
 }
-$('fileState').onclick=function(){if(FS.state==='paused'||FS.state==='error')resume()};
+$('fileState').onclick=function(){if(FS.state==='error'&&!FS.handle)saveAs();else if(FS.state==='paused'||FS.state==='error')resume()};
 window.addEventListener('beforeunload',function(e){if(FS.handle&&(FS.dirty||FS.writing)&&FS.state!=='paused'){e.preventDefault();e.returnValue=''}});
 function addImage(name,bytes,mime){
   if(IMG[name]) URL.revokeObjectURL(IMG[name].url);
@@ -953,7 +966,7 @@ $('openInput').onchange=function(){
   r.readAsText(f);
 };
 $('newBtn').onclick=function(){
-  var msg=FS.handle?'Iniziare una presentazione nuova? Quella attuale resta salvata in «'+fname()+'».':'Iniziare una presentazione nuova? Quella attuale verrà sostituita: se ti serve, salvala prima con «Salva su file».';
+  var msg=FS.handle?'Iniziare una presentazione nuova? Quella attuale resta salvata in «'+fname()+'».':'Iniziare una presentazione nuova? Quella attuale verrà sostituita: se ti serve, salvala prima con «'+$('saveBtn').textContent+'».';
   if(!confirm(msg))return;
   disconnect(); loadData(Object.assign({images:{}},defaultProject())); afterLoad();
 };
@@ -1178,7 +1191,7 @@ document.addEventListener('keydown',function(e){
 
 
 /* ---------------- Sito: versione, aggiornamenti, installazione ---------------- */
-var VERSIONE='1.0.5';
+var VERSIONE='1.0.6';
 function repoURL(){var m=/^([^.]+)\.github\.io$/.exec(location.hostname);if(!m)return null;var seg=location.pathname.split('/').filter(Boolean)[0];return 'https://github.com/'+m[1]+'/'+(seg&&seg.indexOf('.')<0?seg:m[1]+'.github.io')}
 function banner(text,actLabel,act,cls){
   var b=h('div',{class:'banner'+(cls?' '+cls:''),role:'status'},h('span',{text:text}),
@@ -1208,6 +1221,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
 function start(){if(!P)P=defaultProject();renderList();renderInsp();$('pos').textContent='Slide 1 di '+P.slides.length;showFileState();prepara()}
 Promise.all([idbGet('project'),idbKeys(),idbGet('fileHandle')]).then(function(r){
   var proj=r[0], keys=r[1]||[], handle=r[2];
+  try{var volo=JSON.parse(localStorage.getItem('beamboard:alvolo'));if(volo&&volo.slides){proj=volo;idbSet('project',volo).then(function(){localStorage.removeItem('beamboard:alvolo')},function(){})}}catch(e){}
   var imgKeys=keys.filter(function(k){return String(k).indexOf('img:')===0});
   return Promise.all(imgKeys.map(idbGet)).then(function(ims){
     if(proj){
@@ -1219,6 +1233,7 @@ Promise.all([idbGet('project'),idbKeys(),idbGet('fileHandle')]).then(function(r)
       try{var old=localStorage.getItem('lavagna2:progetto');if(old){loadData(JSON.parse(old));resetImagesLocal();persist()}}catch(e){}
     }
     start();
+    if(handle&&!canFS) idbDel('fileHandle').catch(function(){});
     if(handle&&canFS){
       FS.handle=handle; showFileState();
       (handle.queryPermission?handle.queryPermission({mode:'readwrite'}):Promise.resolve('prompt')).then(function(p){

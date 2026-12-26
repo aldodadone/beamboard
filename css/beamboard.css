@@ -339,6 +339,11 @@ math-field.mf:focus-within{border-color:var(--acqua-scuro);box-shadow:none}
   .pane{overflow:visible}
   .slides{display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;padding:10px 10px 4px}
   .slides>*{flex:0 0 150px;width:150px;min-width:0}
+  /* il numero sta accanto al nome: così la miniatura è centrata nel suo riquadro */
+  .thumb{position:relative}
+  .thumb .n{position:absolute;left:8px;bottom:6px;width:auto;padding:0;font-size:12.5px;line-height:1.5}
+  .thumb .cap{padding-left:16px;line-height:1.5}
+  .slot:nth-child(n+10) .cap{padding-left:23px}
   .stage{overflow:hidden}
   .stage-main{flex:none;height:min(72vw,420px);min-height:300px;padding:16px}
   .splash{padding:18px;gap:10px}
@@ -353,9 +358,9 @@ math-field.mf:focus-within{border-color:var(--acqua-scuro);box-shadow:none}
   body .top{padding-right:20px;row-gap:10px}
   .brand{flex:0 0 calc(100% - 112px);margin:0}
   .brand .doc{display:none}
-  .status{flex:1 0 100%;margin-top:-6px}
-  .filestate{max-width:none;flex:1 0 100%;justify-content:center}
-  .filestate[data-state=none]{display:none}
+  .status{flex:1 1 auto;margin-top:-6px}
+  body .filestate{flex:0 1 auto;max-width:60%;margin:-6px 0 0 auto;padding:0;border:0;background:none;box-shadow:none}
+  body .filestate:is([data-state=paused],[data-state=error]){flex:1 0 100%;max-width:none;min-height:44px;margin:0;justify-content:center;border:2px solid var(--line);background:var(--surface)}
   .azioni-box{display:block;position:relative;flex:1}
   #azioniBtn{display:flex;width:100%;justify-content:center;min-height:46px}
   #azioniBtn::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
